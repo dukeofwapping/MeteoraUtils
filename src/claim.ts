@@ -1,11 +1,7 @@
 import "dotenv/config";
-import StakeForFee from "@meteora-ag/m3m3";
+import { DynamicFeeSharingClient } from "@meteora-ag/dynamic-fee-sharing-sdk";
 import { Connection, Keypair, PublicKey, sendAndConfirmTransaction } from "@solana/web3.js";
-import BN from "bn.js";
 import bs58 from "bs58";
-
-// U64 max — claims the full available balance
-const U64_MAX = new BN("18446744073709551615");
 
 function loadKeypair(privateKey: string): Keypair {
   const trimmed = privateKey.trim();
@@ -34,17 +30,20 @@ async function main() {
   const connection = new Connection(rpcUrl, "confirmed");
 
   const keypair = loadKeypair(PRIVATE_KEY);
-  const vaultAddress = new PublicKey(VAULT_ADDRESS);
+  const feeVault = new PublicKey(VAULT_ADDRESS);
 
   console.log(`Wallet : ${keypair.publicKey.toBase58()}`);
-  console.log(`Vault  : ${vaultAddress.toBase58()}`);
+  console.log(`Vault  : ${feeVault.toBase58()}`);
   console.log(`RPC    : ${rpcUrl}`);
-  console.log("Loading fee vault…");
-
-  const stakeForFee = await StakeForFee.create(connection, vaultAddress);
-
   console.log("Building claim transaction…");
-  const claimTx = await stakeForFee.claimFee(keypair.publicKey, U64_MAX);
+
+  const client = new DynamicFeeSharingClient(connection, "confirmed");
+
+  const claimTx = await client.claimUserFee({
+    feeVault,
+    user: keypair.publicKey,
+    payer: keypair.publicKey,
+  });
 
   console.log("Sending transaction…");
   const signature = await sendAndConfirmTransaction(connection, claimTx, [keypair], {

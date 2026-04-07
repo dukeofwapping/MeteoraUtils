@@ -1,7 +1,7 @@
 {
   "name": "fee-vault-claim",
   "version": "1.0.0",
-  "description": "Claim fees from a Meteora M3M3 fee vault",
+  "description": "Claim fees from a Meteora Dynamic Fee Sharing vault",
   "main": "dist/claim.js",
   "scripts": {
     "claim": "ts-node src/claim.ts",
@@ -9,16 +9,14 @@
     "start": "node dist/claim.js"
   },
   "dependencies": {
-    "@coral-xyz/anchor": "0.29.0",
-    "@meteora-ag/m3m3": "^1.0.10",
-    "@solana/spl-token": "^0.4.8",
+    "@coral-xyz/anchor": "^0.31.0",
+    "@meteora-ag/dynamic-fee-sharing-sdk": "^1.0.6",
+    "@solana/spl-token": "^0.4.13",
     "@solana/web3.js": "^1.98.0",
-    "bn.js": "^5.2.1",
     "bs58": "^6.0.0",
     "dotenv": "^16.4.5"
   },
   "devDependencies": {
-    "@types/bn.js": "^5.1.6",
     "@types/node": "^22.0.0",
     "ts-node": "^10.9.2",
     "typescript": "^5.5.4"
