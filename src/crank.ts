@@ -43,11 +43,11 @@ async function main() {
 
   let txCount = 0;
 
-  // fillVault returns null when the vault is fully filled.
+  // fillVault may return null/undefined when the vault has nothing to fill.
   // For DLMM pools it may require multiple transactions; for DAMM/DAMM V2 a single one suffices.
   let tx = await alphaVault.fillVault(keypair.publicKey);
 
-  while (tx !== null) {
+  while (tx != null) {
     txCount++;
     console.log(`Sending transaction ${txCount}…`);
     const signature = await sendAndConfirmTransaction(connection, tx, [keypair], {
