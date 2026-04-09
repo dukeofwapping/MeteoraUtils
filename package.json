@@ -5,11 +5,13 @@
   "main": "dist/claim.js",
   "scripts": {
     "claim": "ts-node src/claim.ts",
+    "crank": "ts-node src/crank.ts",
     "build": "tsc",
     "start": "node dist/claim.js"
   },
   "dependencies": {
     "@coral-xyz/anchor": "^0.31.0",
+    "@meteora-ag/alpha-vault": "^1.1.16",
     "@meteora-ag/dynamic-fee-sharing-sdk": "^1.0.6",
     "@solana/spl-token": "^0.4.13",
     "@solana/web3.js": "^1.98.0",
