@@ -6,15 +6,18 @@
   "scripts": {
     "claim": "ts-node src/claim.ts",
     "crank": "ts-node src/crank.ts",
+    "claim-to-vault": "ts-node src/claim-to-vault.ts",
     "build": "tsc",
     "start": "node dist/claim.js"
   },
   "dependencies": {
     "@coral-xyz/anchor": "^0.31.0",
     "@meteora-ag/alpha-vault": "^1.1.16",
+    "@meteora-ag/cp-amm-sdk": "*",
     "@meteora-ag/dynamic-fee-sharing-sdk": "^1.0.6",
     "@solana/spl-token": "^0.4.13",
     "@solana/web3.js": "^1.98.0",
+    "bn.js": "^5.2.1",
     "bs58": "^6.0.0",
     "dotenv": "^16.4.5"
   },
