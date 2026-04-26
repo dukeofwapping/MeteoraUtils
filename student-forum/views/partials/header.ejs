@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title><%= title ? `${title} — ${siteName}` : siteName %></title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/">
+        <span class="brand-mark">SF</span>
+        <span class="brand-name"><%= siteName %></span>
+      </a>
+      <form class="search" action="/search" method="get" role="search">
+        <input type="search" name="q" placeholder="Search threads…" value="<%= typeof q !== 'undefined' ? q : '' %>" />
+        <button type="submit">Search</button>
+      </form>
+      <nav class="user-nav">
+        <% if (currentUser) { %>
+          <a href="/" class="nav-link">Forums</a>
+          <% if (currentUser.role === 'admin') { %>
+            <a href="/admin" class="nav-link">Admin</a>
+          <% } %>
+          <span class="hello">Hi, <strong><%= currentUser.username %></strong></span>
+          <form action="/logout" method="post" class="inline">
+            <button type="submit" class="btn btn-ghost">Log out</button>
+          </form>
+        <% } else { %>
+          <a href="/login" class="btn btn-ghost">Log in</a>
+          <a href="/register" class="btn btn-primary">Sign up</a>
+        <% } %>
+      </nav>
+    </div>
+  </header>
+
+  <div class="ad-slot ad-header">
+    <%- ad('header') %>
+  </div>
+
+  <main class="wrap layout">

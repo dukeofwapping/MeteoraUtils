@@ -1,0 +1,65 @@
+<%- include('../partials/header') %>
+
+<section class="content">
+  <header class="page-header">
+    <h1>Manage ads</h1>
+    <p class="muted">
+      Paste any HTML — Google AdSense snippets, direct ad code, sponsored content, etc.
+      Active ads in each slot are picked at random per page view.
+    </p>
+  </header>
+
+  <% if (error) { %><div class="alert alert-error"><%= error %></div><% } %>
+
+  <form class="card form-stack" method="post" action="/admin/ads">
+    <h3>Add a new ad</h3>
+    <label>
+      Slot
+      <select name="slot" required>
+        <option value="header">Header banner (top of every page)</option>
+        <option value="sidebar">Sidebar (right column)</option>
+        <option value="in-thread">In-thread (between posts)</option>
+      </select>
+    </label>
+    <label>
+      Internal name
+      <input type="text" name="name" required maxlength="120" placeholder="e.g. AdSense leaderboard – Apr 2026" />
+    </label>
+    <label>
+      Ad HTML
+      <textarea name="html" rows="6" required placeholder="<script>...</script> or <iframe>...</iframe>"></textarea>
+    </label>
+    <button type="submit" class="btn btn-primary">Save ad</button>
+  </form>
+
+  <h3>Existing ads</h3>
+  <table class="thread-table">
+    <thead>
+      <tr>
+        <th>Slot</th><th>Name</th><th>Status</th><th>Created</th><th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% ads.forEach(function(a) { %>
+        <tr>
+          <td><span class="pill"><%= a.slot %></span></td>
+          <td><%= a.name %></td>
+          <td><%= a.is_active ? 'Active' : 'Paused' %></td>
+          <td class="muted small"><%= formatDate(a.created_at) %></td>
+          <td>
+            <form action="/admin/ads/<%= a.id %>/toggle" method="post" class="inline">
+              <button class="btn btn-ghost"><%= a.is_active ? 'Pause' : 'Activate' %></button>
+            </form>
+            <form action="/admin/ads/<%= a.id %>/delete" method="post" class="inline" onsubmit="return confirm('Delete this ad?')">
+              <button class="btn btn-ghost danger">Delete</button>
+            </form>
+          </td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+</section>
+
+<%- include('../partials/sidebar') %>
+
+<%- include('../partials/footer') %>

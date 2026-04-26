@@ -1,0 +1,60 @@
+<%- include('partials/header') %>
+
+<section class="content">
+  <div class="hero">
+    <h1><%= siteName %></h1>
+    <p class="hero-tagline"><%= siteTagline %></p>
+  </div>
+
+  <% categories.forEach(function(cat) { %>
+    <section class="category">
+      <header class="category-header">
+        <h2><%= cat.name %></h2>
+        <p class="muted"><%= cat.description %></p>
+      </header>
+      <table class="forum-table">
+        <thead>
+          <tr>
+            <th>Forum</th>
+            <th class="num">Threads</th>
+            <th class="num">Posts</th>
+            <th>Last post</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% cat.forums.forEach(function(f) { %>
+            <tr>
+              <td>
+                <a class="forum-name" href="/f/<%= f.slug %>"><%= f.name %></a>
+                <div class="muted small"><%= f.description %></div>
+              </td>
+              <td class="num"><%= f.thread_count %></td>
+              <td class="num"><%= f.post_count %></td>
+              <td>
+                <% if (f.last_thread_id) { %>
+                  <a href="/t/<%= f.last_thread_id %>"><%= f.last_thread_title %></a>
+                  <div class="muted small"><%= formatDate(f.last_post_at) %></div>
+                <% } else { %>
+                  <span class="muted">No posts yet</span>
+                <% } %>
+              </td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </section>
+  <% }); %>
+
+  <section class="stats card">
+    <div><strong><%= stats.users.toLocaleString() %></strong><br /><span class="muted">members</span></div>
+    <div><strong><%= stats.threads.toLocaleString() %></strong><br /><span class="muted">threads</span></div>
+    <div><strong><%= stats.posts.toLocaleString() %></strong><br /><span class="muted">posts</span></div>
+    <% if (newest) { %>
+      <div><strong><%= newest.username %></strong><br /><span class="muted">newest member</span></div>
+    <% } %>
+  </section>
+</section>
+
+<%- include('partials/sidebar') %>
+
+<%- include('partials/footer') %>

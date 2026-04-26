@@ -1,0 +1,73 @@
+<%- include('partials/header') %>
+
+<section class="content">
+  <nav class="crumbs">
+    <a href="/">Forums</a> &rsaquo;
+    <a href="/f/<%= thread.forum_slug %>"><%= thread.forum_name %></a> &rsaquo;
+    <span><%= thread.title %></span>
+  </nav>
+
+  <header class="page-header">
+    <h1><%= thread.title %></h1>
+    <p class="muted">
+      Started by <strong><%= thread.author_username %></strong>
+      &middot; <%= formatDate(thread.created_at) %>
+      &middot; <%= thread.view_count %> views
+    </p>
+  </header>
+
+  <% posts.forEach(function(p, i) { %>
+    <article class="post" id="p<%= p.id %>">
+      <aside class="post-author">
+        <div class="avatar"><%= p.username.slice(0,2).toUpperCase() %></div>
+        <div class="post-author-name"><%= p.username %></div>
+        <div class="post-author-role muted small"><%= p.role %></div>
+        <div class="muted small"><%= p.post_count %> posts</div>
+      </aside>
+      <div class="post-body">
+        <div class="post-meta muted small">
+          #<%= (page - 1) * 20 + i + 1 %> &middot; <%= formatDate(p.created_at) %>
+        </div>
+        <div class="post-content"><%= p.body %></div>
+      </div>
+    </article>
+
+    <% if (i === 1) { %>
+      <div class="ad-slot ad-in-thread">
+        <%- ad('in-thread') %>
+      </div>
+    <% } %>
+  <% }); %>
+
+  <a id="bottom"></a>
+
+  <% if (totalPages > 1) { %>
+    <nav class="pagination">
+      <% for (let p = 1; p <= totalPages; p++) { %>
+        <% if (p === page) { %>
+          <span class="page current"><%= p %></span>
+        <% } else { %>
+          <a class="page" href="/t/<%= thread.id %>?page=<%= p %>"><%= p %></a>
+        <% } %>
+      <% } %>
+    </nav>
+  <% } %>
+
+  <% if (thread.is_locked) { %>
+    <div class="card empty">This thread is locked.</div>
+  <% } else if (currentUser) { %>
+    <form class="reply-form card" action="/t/<%= thread.id %>/reply" method="post">
+      <h3>Reply</h3>
+      <textarea name="body" rows="6" required maxlength="20000" placeholder="Write your reply…"></textarea>
+      <button type="submit" class="btn btn-primary">Post reply</button>
+    </form>
+  <% } else { %>
+    <div class="card empty">
+      <a href="/login">Log in</a> or <a href="/register">register</a> to reply.
+    </div>
+  <% } %>
+</section>
+
+<%- include('partials/sidebar') %>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,26 @@
+<%- include('../partials/header') %>
+
+<section class="content">
+  <header class="page-header">
+    <h1>Admin dashboard</h1>
+    <p class="muted">Site overview &amp; tools.</p>
+  </header>
+
+  <div class="stats card">
+    <div><strong><%= counts.users.toLocaleString() %></strong><br /><span class="muted">members</span></div>
+    <div><strong><%= counts.threads.toLocaleString() %></strong><br /><span class="muted">threads</span></div>
+    <div><strong><%= counts.posts.toLocaleString() %></strong><br /><span class="muted">posts</span></div>
+    <div><strong><%= counts.active_ads.toLocaleString() %></strong><br /><span class="muted">active ads</span></div>
+  </div>
+
+  <div class="card">
+    <h3>Tools</h3>
+    <ul class="list-plain">
+      <li><a href="/admin/ads">Manage ads (revenue)</a></li>
+    </ul>
+  </div>
+</section>
+
+<%- include('../partials/sidebar') %>
+
+<%- include('../partials/footer') %>

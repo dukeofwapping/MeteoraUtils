@@ -1,0 +1,24 @@
+<aside class="sidebar">
+  <div class="card">
+    <h3>Quick links</h3>
+    <ul class="list-plain">
+      <li><a href="/">All forums</a></li>
+      <li><a href="/f/a-levels">A-levels</a></li>
+      <li><a href="/f/uni-applications">UCAS &amp; Applications</a></li>
+      <li><a href="/f/grad-schemes">Graduate Schemes</a></li>
+      <li><a href="/f/chat">Chat</a></li>
+    </ul>
+  </div>
+
+  <div class="ad-slot ad-sidebar">
+    <%- ad('sidebar') %>
+  </div>
+
+  <% if (!currentUser) { %>
+    <div class="card cta">
+      <h3>Join the community</h3>
+      <p>It's free and takes a minute. Ask questions, share notes, find your people.</p>
+      <a href="/register" class="btn btn-primary btn-block">Create an account</a>
+    </div>
+  <% } %>
+</aside>

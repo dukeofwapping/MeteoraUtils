@@ -1,0 +1,25 @@
+{
+  "name": "student-forum",
+  "version": "0.1.0",
+  "description": "A student community forum with advertising-based revenue.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "NODE_ENV=development node server.js",
+    "seed": "node scripts/seed.js",
+    "reset": "rm -f data/forum.db && npm run seed"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^11.3.0",
+    "connect-sqlite3": "^0.9.15",
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.21.0",
+    "express-session": "^1.18.0",
+    "helmet": "^7.1.0"
+  }
+}

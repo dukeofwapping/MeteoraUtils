@@ -1,0 +1,27 @@
+<%- include('partials/header') %>
+
+<section class="content content-narrow">
+  <header class="page-header">
+    <h1>Log in</h1>
+    <p class="muted">Welcome back.</p>
+  </header>
+
+  <% if (error) { %><div class="alert alert-error"><%= error %></div><% } %>
+
+  <form class="card form-stack" method="post" action="/login">
+    <label>
+      Username or email
+      <input type="text" name="identifier" required value="<%= values.identifier || '' %>" />
+    </label>
+    <label>
+      Password
+      <input type="password" name="password" required />
+    </label>
+    <button type="submit" class="btn btn-primary btn-block">Log in</button>
+    <p class="muted small">No account? <a href="/register">Sign up</a></p>
+  </form>
+</section>
+
+<%- include('partials/sidebar') %>
+
+<%- include('partials/footer') %>
